@@ -38,6 +38,7 @@ mkdir -p build/dmg
 ditto "$APP" "build/dmg/$NAME.app"
 ln -s /Applications build/dmg/Applications
 hdiutil create -volname "$NAME" -srcfolder build/dmg -ov -format UDZO "$DMG"
+rm -rf build/dmg    # staging copy only; left behind, it shows up as a second PDF Redact in app searches
 
 echo "Done: $APP"
 echo "      $DMG"
